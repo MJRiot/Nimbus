@@ -1,0 +1,54 @@
+name: nimbus_gh
+description: Ghana-focused Flutter weather app with animations and favorites.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Core packages
+  cupertino_icons: ^1.0.8
+  provider: ^6.1.5+1          # state management
+  http: ^1.2.2
+  lottie: ^3.3.2              # weather animations
+  shared_preferences: ^2.2.3
+  intl: ^0.20.2
+  geolocator: ^14.0.2         # GPS location
+  geocoding: ^2.2.2           # reverse geocoding coords → city
+  package_info_plus: ^8.0.0   # required by web_plugin_registrant
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0       # locked to avoid Dart 3.8 requirement
+  flutter_launcher_icons: ^0.14.4
+  flutter_native_splash: ^2.4.1
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/lottie/
+    - assets/icon/
+    - assets/splash/
+
+# App icon config
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: assets/icon/app_icon.png
+  adaptive_icon_background: "#ffffff"
+  adaptive_icon_foreground: assets/icon/app_icon.png
+
+# Splash screen config
+flutter_native_splash:
+  android: true
+  ios: true
+  web: false
+
+  image: assets/icon/app_icon.png
+  background_image: assets/splash/gradient_splash.png

@@ -1,0 +1,66 @@
+plugins {
+    id "com.android.application"
+    id "kotlin-android"
+    // ✅ The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
+    id "dev.flutter.flutter-gradle-plugin"
+}
+
+android {
+    namespace = "com.example.nimbus_application_2"
+
+    // ✅ Use Flutter-provided versions
+    compileSdk = flutter.compileSdkVersion
+    ndkVersion = flutter.ndkVersion
+
+    // ✅ Java 17 setup
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    // ✅ Kotlin JVM target (string required)
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+
+    defaultConfig {
+        applicationId = "com.example.nimbus_application_2"
+        // ✅ Use Flutter-managed values
+        minSdk = flutter.minSdkVersion
+        targetSdk = flutter.targetSdkVersion
+        versionCode = flutter.versionCode
+        versionName = flutter.versionName
+        multiDexEnabled true // ✅ Ensures compatibility with larger apps
+    }
+
+    buildTypes {
+        release {
+            // TODO: Replace with your release signing config before publishing
+            signingConfig = signingConfigs.debug
+
+            // ✅ Recommended optimization flags for release
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
+        }
+    }
+
+    // ✅ Ensure packaging options are defined (helps with some dependencies like geolocator)
+    packagingOptions {
+        resources {
+            excludes += [ "META-INF/DEPENDENCIES", "META-INF/NOTICE", "META-INF/LICENSE" ]
+        }
+    }
+}
+
+flutter {
+    source = "../.."
+}
+
+dependencies {
+    // ✅ Ensure Kotlin stdlib is available
+    implementation "org.jetbrains.kotlin:kotlin-stdlib:1.9.22"
+
+    // ✅ Optional: multidex support
+    implementation "androidx.multidex:multidex:2.0.1"
+}
